@@ -1,0 +1,16 @@
+# Local/runtime
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Agent scratch
+*.tmp
+*.scratch
+runs-local/
+.worktrees/
+
+# Python
+__pycache__/
+*.pyc
+.venv/

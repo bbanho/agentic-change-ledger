@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/agentic-change-ledger/task.schema.json",
+  "title": "Agentic Change Ledger task.yaml",
+  "type": "object",
+  "required": ["id", "title", "status", "requirements", "acceptance", "scope", "context", "agent", "verification", "expected_evidence", "merge_policy"],
+  "properties": {
+    "id": { "type": "string" },
+    "title": { "type": "string" },
+    "status": { "enum": ["draft", "ready", "running", "blocked", "review", "done", "rejected"] },
+    "wave": { "type": "string" },
+    "worktree": { "type": "string" },
+    "requirements": { "type": "array", "items": { "type": "string" } },
+    "acceptance": { "type": "array", "items": { "type": "string" } },
+    "depends_on": { "type": "array", "items": { "type": "string" } },
+    "blocks": { "type": "array", "items": { "type": "string" } },
+    "scope": {
+      "type": "object",
+      "required": ["allowed_paths", "forbidden_paths"],
+      "properties": {
+        "allowed_paths": { "type": "array", "items": { "type": "string" } },
+        "forbidden_paths": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "context": { "type": "object", "required": ["lock_file"] },
+    "agent": { "type": "object", "required": ["role", "model_class", "memory"] },
+    "verification": { "type": "object", "required": ["commands"] },
+    "expected_evidence": { "type": "array", "items": { "type": "string" } },
+    "merge_policy": { "type": "object", "required": ["require_review", "require_clean_tests", "require_evidence"] }
+  },
+  "additionalProperties": true
+}

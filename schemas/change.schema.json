@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/agentic-change-ledger/change.schema.json",
+  "title": "Agentic Change Ledger change.yaml",
+  "type": "object",
+  "required": ["id", "title", "status", "goal", "acceptance", "waves", "tasks", "canonical_context", "evidence"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[A-Z0-9][A-Z0-9_-]*$" },
+    "name": { "type": "string" },
+    "slug": { "type": "string" },
+    "title": { "type": "string" },
+    "status": { "enum": ["draft", "ready", "running", "review", "done", "rejected", "in_progress"] },
+    "owner": { "type": "string" },
+    "created_at": { "type": "string" },
+    "brief": { "type": "object" },
+    "goal": { "type": "string" },
+    "non_goals": { "type": "array", "items": { "type": "string" } },
+    "architecture_refs": { "type": "array" },
+    "safety_guardrails": { "type": "array", "items": { "type": "string" } },
+    "acceptance": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "statement"],
+        "properties": {
+          "id": { "type": "string" },
+          "statement": { "type": "string" }
+        }
+      }
+    },
+    "requirements": { "type": "array", "items": { "type": "string" } },
+    "waves": { "type": "array", "items": { "type": "string" } },
+    "tasks": { "type": "array", "items": { "type": "string" } },
+    "canonical_context": { "type": "object", "required": ["file"] },
+    "evidence": { "type": "object", "required": ["file"] },
+    "decisions": { "type": "object" },
+    "risks": { "type": "object" },
+    "merge_policy": { "type": "object" }
+  },
+  "additionalProperties": true
+}
