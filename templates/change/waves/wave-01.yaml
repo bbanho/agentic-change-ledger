@@ -1,0 +1,29 @@
+id: wave-01
+title: Implementation wave
+status: draft
+base_commit: "0000000000000000000000000000000000000000"
+
+tasks:
+  - id: TASK-001
+    worktree: ../worktrees/CHG-EXAMPLE-TASK-001
+    expected_files:
+      - src/example.ts
+      - tests/example.test.ts
+    conflict_group: example
+
+parallelism:
+  max_agents: 3
+  model_class: fast
+
+preconditions:
+  - wave-00 status == done
+  - context.lock.json exists
+  - task.yaml status == ready
+
+merge_order:
+  - TASK-001
+
+postconditions:
+  - focused tests pass
+  - evidence updated
+  - review completed

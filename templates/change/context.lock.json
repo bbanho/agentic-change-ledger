@@ -1,0 +1,33 @@
+{
+  "change_id": "CHG-EXAMPLE",
+  "repo": "example-repo",
+  "base_branch": "main",
+  "base_commit": "0000000000000000000000000000000000000000",
+  "locked_at": "YYYY-MM-DDTHH:MM:SSZ",
+  "architecture_refs": [
+    {
+      "id": "ADR-0000",
+      "path": "docs/adr/0000-example.md",
+      "hash": "sha256:placeholder",
+      "rule": "Example architecture rule."
+    }
+  ],
+  "relevant_files": [
+    {
+      "path": "src/example.ts",
+      "reason": "Existing implementation touched by this change.",
+      "symbols": ["ExampleService"]
+    }
+  ],
+  "commands": {
+    "unit": "pnpm test",
+    "lint": "pnpm lint",
+    "typecheck": "pnpm typecheck"
+  },
+  "constraints": [
+    "no secrets in source",
+    "no architecture decision by fast coding agents",
+    "no task done without evidence"
+  ],
+  "context_packets": []
+}

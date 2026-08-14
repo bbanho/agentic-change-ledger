@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+branch="$(git rev-parse --abbrev-ref HEAD)"
+case "$branch" in
+  main|master)
+    echo "❌ Direct commits to $branch are blocked. Use a feature branch and PR."
+    exit 1
+    ;;
+esac
+
+if git diff --cached --name-only | grep -qE '(^|/)\.env($|\.)|id_rsa|id_ed25519|service_role|private_key'; then
+  echo "❌ Potential secret or credential file staged. Remove it before committing."
+  exit 1
+fi
+
+exit 0

@@ -1,0 +1,27 @@
+id: wave-00
+title: Discovery and context locking
+status: draft
+base_commit: "0000000000000000000000000000000000000000"
+
+tasks:
+  - id: TASK-001
+    worktree: ../worktrees/CHG-EXAMPLE-TASK-001
+    expected_files:
+      - src/example.ts
+    conflict_group: example
+
+parallelism:
+  max_agents: 1
+  model_class: strong
+
+preconditions:
+  - base branch is clean
+  - human brief is captured in change.yaml
+
+merge_order:
+  - TASK-001
+
+postconditions:
+  - context.lock.json exists
+  - task packets exist
+  - no production code changed

@@ -1,0 +1,64 @@
+id: TASK-001
+title: Example isolated task
+status: draft # draft | ready | running | blocked | review | done | rejected
+wave: wave-01
+worktree: ../worktrees/CHG-EXAMPLE-TASK-001
+
+requirements:
+  - REQ-001
+
+acceptance:
+  - AC-001
+
+depends_on: []
+blocks: []
+
+scope:
+  allowed_paths:
+    - src/example.ts
+    - tests/example.test.ts
+  forbidden_paths:
+    - .env*
+    - docs/adr/**
+    - supabase/migrations/**
+    - package-lock.json
+
+context:
+  lock_file: ../../context.lock.json
+  include:
+    - ../../spec.md
+    - ../../decisions.md
+    - context.md
+  exclude:
+    - secrets
+    - .env
+
+agent:
+  role: coder # coder | reviewer | verifier | integrator
+  model_class: fast # fast | strong | local
+  memory: disposable
+  tools:
+    - read
+    - edit
+    - test
+
+verification:
+  commands:
+    - pnpm test tests/example.test.ts
+    - pnpm typecheck
+  required_outputs:
+    - failing test before implementation when applicable
+    - passing focused test after implementation
+    - typecheck output
+
+expected_evidence:
+  - diff_summary
+  - commands_run
+  - test_output
+  - known_gaps
+
+merge_policy:
+  strategy: squash # squash | cherry-pick | manual
+  require_review: true
+  require_clean_tests: true
+  require_evidence: true

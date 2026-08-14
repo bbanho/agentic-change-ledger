@@ -1,0 +1,69 @@
+id: CHG-EXAMPLE
+name: example-change
+slug: example-change
+title: Example agentic change
+status: draft # draft | ready | running | review | done | rejected
+owner: bruno
+created_at: "YYYY-MM-DD"
+
+brief:
+  intent: >
+    Describe the outcome the human wants, in business/domain language.
+  constraints:
+    - Do not violate existing ADRs.
+    - Do not introduce secrets or credentials.
+  convincing_evidence:
+    - Focused tests pass with real output.
+    - Acceptance matrix links every AC to evidence.
+
+goal: >
+  One paragraph describing the observable result of this change.
+
+non_goals:
+  - Work intentionally out of scope.
+
+architecture_refs:
+  - id: ADR-0000
+    path: docs/adr/0000-example.md
+    rule: Example architectural rule relevant to this change.
+
+safety_guardrails:
+  - no secrets in source
+  - no direct commits to main
+  - no task marked done without evidence
+  - prompts are derived from ledger artifacts, not source of truth
+
+acceptance:
+  - id: AC-001
+    statement: First externally observable acceptance condition.
+  - id: AC-002
+    statement: Second externally observable acceptance condition.
+
+requirements:
+  - REQ-001
+  - REQ-002
+
+waves:
+  - waves/wave-00.yaml
+  - waves/wave-01.yaml
+
+tasks:
+  - tasks/TASK-001/task.yaml
+
+canonical_context:
+  file: context.lock.json
+
+evidence:
+  file: evidence.md
+
+decisions:
+  file: decisions.md
+
+risks:
+  file: risks.md
+
+merge_policy:
+  strategy: squash
+  require_review: true
+  require_evidence: true
+  require_clean_tests: true
