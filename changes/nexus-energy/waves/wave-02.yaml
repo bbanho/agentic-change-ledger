@@ -1,0 +1,7 @@
+id: wave-02
+name: Verification / consolidation
+tasks:
+  - TASK-PHI-003
+merge_policy:
+  require_full_acceptance_matrix: true
+  require_evidence: true

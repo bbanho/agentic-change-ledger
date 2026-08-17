@@ -1,0 +1,73 @@
+id: TASK-PHI-003
+title: Evidência e auditoria final
+status: draft
+wave: wave-02
+worktree: ../worktrees/nexus-energy-evidence
+
+requirements:
+  - REQ-PHI-001
+  - REQ-PHI-002
+  - REQ-PHI-003
+  - REQ-PHI-004
+  - REQ-PHI-005
+
+acceptance:
+  - AC-001
+  - AC-002
+  - AC-003
+  - AC-004
+
+depends_on: [TASK-PHI-001, TASK-PHI-002]
+blocks: []
+
+scope:
+  allowed_paths:
+    - evidence.md
+    - decisions.md
+    - risks.md
+    - runs/**/*
+  forbidden_paths:
+    - src/**
+    - tests/**
+    - docs/adr/**
+
+context:
+  lock_file: ../../context.lock.json
+  include:
+    - ../../spec.md
+    - ../../decisions.md
+    - ../../evidence.md
+    - context.md
+  exclude:
+    - secrets
+    - .env
+
+agent:
+  role: verifier
+  model_class: strong
+  memory: change-local
+  tools:
+    - read
+    - edit
+    - test
+    - query
+
+verification:
+  commands:
+    - python scripts/validate-ledger.py changes/nexus-energy
+    - python -m unittest discover -s tests -p 'energy_test.py'
+  required_outputs:
+    - filled evidence.md with DoD checklist
+    - validation script output green
+    - query output from context.lock.json queries
+
+expected_evidence:
+  - evidence.md
+  - validation_output.txt
+  - query_results.json
+
+merge_policy:
+  strategy: squash
+  require_review: true
+  require_clean_tests: true
+  require_evidence: true
