@@ -1,0 +1,89 @@
+id: CHG-NEXUS-ENERGY
+name: nexus-energy
+slug: nexus-free-energy-thermostat
+title: Termostato Φ para estabilidade estrutural do NEXUS
+status: draft
+owner: bruno
+created_at: "2026-08-17"
+
+brief:
+  intent: >
+    Criar o termostato Φ do NEXUS e validar que ele mantém o sistema fora do caos
+    e do repouso térmico.
+  constraints:
+    - Corpus congelado durante a change
+    - Sem LLM no cálculo de Φ
+    - Sem alteração de contratos de ingestão existentes
+    - Determinístico e replayable por run_id
+  convincing_evidence:
+    - Testes de sanidade passam: normal, caos, morte térmica
+    - Mesmo run_id produz Φ idêntico em reprocessamento
+    - DoD documentado em evidence.md
+
+goal: >
+  Uma métrica Φ(X) calculada por run que dispara alerta quando H(T) explode
+  ou I(M;T) colapsa, sem bloquear produção por padrão.
+
+non_goals:
+  - Não reingestionar corpus piloto
+  - Não alterar schemas Qdrant/T4 existentes
+  - Não introduzir LLM ou embeddings no cálculo
+
+architecture_refs:
+  - id: ADR-0030
+    path: docs/adr/0030-ast-parsing.md
+    rule: Usar apenas métricas derivadas de grafos já ingeridos
+  - id: DEC-NEXUS-Φ
+    path: nexus-plasm/DECISIONS.md
+    rule: Φ é termostato global; alerta, não bloqueio por padrão
+
+safety_guardrails:
+  - no secrets in source
+  - no direct commits to main
+  - no task marked done without evidence
+  - prompts are derived from ledger artifacts, not source of truth
+  - phi computation must be side-effect free
+
+acceptance:
+  - id: AC-001
+    statement: compute_phi(run_id) retorna Phi, alertas e componentes normalizados para um run normal.
+  - id: AC-002
+    statement: Fixture de entropia alta dispara chaos_alert.
+  - id: AC-003
+    statement: Fixture de mutual information baixa dispara thermal_death_alert.
+  - id: AC-004
+    statement: Reprocessar mesmo run_id produz exatamente o mesmo EnergyResult.
+
+requirements:
+  - REQ-PHI-001
+  - REQ-PHI-002
+  - REQ-PHI-003
+  - REQ-PHI-004
+  - REQ-PHI-005
+
+waves:
+  - waves/wave-00.yaml
+  - waves/wave-01.yaml
+
+tasks:
+  - tasks/TASK-PHI-001/task.yaml
+  - tasks/TASK-PHI-002/task.yaml
+  - tasks/TASK-PHI-003/task.yaml
+
+canonical_context:
+  file: context.lock.json
+
+evidence:
+  file: evidence.md
+
+decisions:
+  file: decisions.md
+
+risks:
+  file: risks.md
+
+merge_policy:
+  strategy: squash
+  require_review: true
+  require_evidence: true
+  require_clean_tests: true

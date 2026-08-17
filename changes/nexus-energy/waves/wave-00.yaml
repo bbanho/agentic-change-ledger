@@ -1,0 +1,15 @@
+id: wave-00
+name: Discovery / locking
+purpose:
+  - Freeze context.lock.json
+  - Map relevant files and contracts
+  - Calculate task graph
+  - Calculate expected conflict groups
+outputs:
+  - context.lock.json
+  - waves/wave-00.yaml
+  - tasks/TASK-PHI-001/task.yaml
+  - tasks/TASK-PHI-002/task.yaml
+  - tasks/TASK-PHI-003/task.yaml
+merge_policy:
+  no_production_code: true

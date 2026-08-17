@@ -1,0 +1,64 @@
+id: TASK-PHI-002
+title: Fixtures e testes de sanidade
+status: draft
+wave: wave-01
+worktree: ../worktrees/nexus-energy-fixtures
+
+requirements:
+  - REQ-PHI-001
+  - REQ-PHI-002
+  - REQ-PHI-003
+
+acceptance:
+  - AC-001
+  - AC-002
+  - AC-003
+
+depends_on: [TASK-PHI-001]
+blocks: [TASK-PHI-003]
+
+scope:
+  allowed_paths:
+    - tests/energy_test.py
+    - artifacts/fixtures/*.json
+  forbidden_paths:
+    - src/energy.py
+    - docs/adr/**
+
+context:
+  lock_file: ../../context.lock.json
+  include:
+    - ../../spec.md
+    - ../../decisions.md
+    - context.md
+  exclude:
+    - secrets
+    - .env
+
+agent:
+  role: coder
+  model_class: fast
+  memory: disposable
+  tools:
+    - read
+    - edit
+    - test
+
+verification:
+  commands:
+    - python -m unittest discover -s tests -p 'energy_test.py'
+  required_outputs:
+    - passing focused test after implementation
+    - fixture JSON files with explicit thresholds
+
+expected_evidence:
+  - diff_summary
+  - commands_run
+  - test_output
+  - known_gaps
+
+merge_policy:
+  strategy: squash
+  require_review: true
+  require_clean_tests: true
+  require_evidence: true

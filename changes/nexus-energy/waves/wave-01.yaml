@@ -1,0 +1,9 @@
+id: wave-01
+name: Implementation
+parallel_tasks:
+  - TASK-PHI-001
+  - TASK-PHI-002
+merge_policy:
+  tests_evidence_first: true
+  no_scope_expansion: true
+  no_architecture_decisions_by_coders: true

@@ -1,0 +1,65 @@
+id: TASK-PHI-001
+title: Implementar calculadora Φ determinística
+status: draft
+wave: wave-01
+worktree: ../worktrees/nexus-energy-phi-calc
+
+requirements:
+  - REQ-PHI-001
+  - REQ-PHI-004
+
+acceptance:
+  - AC-001
+  - AC-004
+
+depends_on: []
+blocks: [TASK-PHI-002]
+
+scope:
+  allowed_paths:
+    - src/energy.py
+    - tests/energy_test.py
+    - artifacts/fixtures/*.json
+  forbidden_paths:
+    - .env*
+    - docs/adr/**
+    - migrations/**
+    - config/*.yaml
+
+context:
+  lock_file: ../../context.lock.json
+  include:
+    - ../../spec.md
+    - ../../decisions.md
+    - context.md
+  exclude:
+    - secrets
+    - .env
+
+agent:
+  role: coder
+  model_class: fast
+  memory: disposable
+  tools:
+    - read
+    - edit
+    - test
+
+verification:
+  commands:
+    - python -m unittest discover -s tests -p 'energy_test.py'
+  required_outputs:
+    - passing focused test after implementation
+    - determinism proof with JSON equality
+
+expected_evidence:
+  - diff_summary
+  - commands_run
+  - test_output
+  - known_gaps
+
+merge_policy:
+  strategy: squash
+  require_review: true
+  require_clean_tests: true
+  require_evidence: true
